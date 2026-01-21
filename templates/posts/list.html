@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Message Board Posts</h1>
+
+<a class="btn btn-primary mb-3" href="{% url 'post_new' %}">+ New Post</a>
+
+<ul class="list-group">
+  {% for post in posts %}
+    <li class="list-group-item">
+      <a href="{% url 'post_detail' post.pk %}">
+        <strong>{{ post.title }}</strong>
+      </a>
+      {% if post.subtitle %}
+        <div class="text-muted">{{ post.subtitle }}</div>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li class="list-group-item">No posts yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
